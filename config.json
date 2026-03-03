@@ -1,0 +1,13 @@
+{
+    "max_hourly_rate": 0.35,
+    "max_rate_per_tb": 0.05,
+    "gpu_name": "RTX_3090",
+    "cloud_connection_name": "VastGDrive",
+    "instancer_image": "vastai/sd-forge:neo-e427739-2026-02-23-cuda-12.9",
+
+    "cloud_source_path": "VastAI/RinAnime/",
+    "remote_dest_path": "/workspace/",
+
+    "sd_forge_ip": "127.0.0.1",
+    "sd_forge_port": "7860"
+}

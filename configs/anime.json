@@ -1,0 +1,102 @@
+{
+    "sd_model_checkpoint": "RinPonyanime.safetensors",
+    "output_dir": "output",
+    "check_nsfw": true,
+    "max_nsfw_retries": 3,
+    "nsfw_dir": "discarded",
+    "strip_metadata": true,
+    "carousel_min": 2,
+    "carousel_max": 4,
+    "carousels": {
+        "assets": {
+            "locations": {
+                "park": "public park, trees, grass, sunlight, bench, nature",
+                "cafe": "cozy cafe, coffee shop, interior, table, window, indoor",
+                "library": "library, bookshelves, books, quiet atmosphere, study",
+                "classroom": "school classroom, desks, chalkboard, sunlight, window",
+                "street": "city street, sidewalk, buildings, urban, day",
+                "garden": "flower garden, blooming flowers, butterfly, spring",
+                "rooftop": "school rooftop, fence, sky, city view, sunset"
+            },
+            "outfits": {
+                "casual_wear": "t-shirt and jeans, sneakers, comfortable",
+                "school_uniform": "japanese school uniform, blazer, pleated skirt, loafers",
+                "summer_dress": "sundress, floral pattern, light and airy",
+                "winter_coat": "winter coat, scarf, gloves, warm clothing",
+                "sports_uniform": "tracksuit, athletic wear, sneakers",
+                "kimono": "traditional kimono, floral pattern, elegant",
+                "hoodie": "oversized hoodie, leggings, relaxed"
+            },
+            "poses": {
+                "waving": "waving at viewer, smiling",
+                "reading": "reading a book, sitting, focused",
+                "walking": "walking forward, looking at viewer",
+                "peace_sign": "v sign, smiling, energetic",
+                "thinking": "finger on chin, looking away, thoughtful",
+                "carrying_bag": "carrying a school bag, standing",
+                "drinking": "drinking from a cup, sitting at a table"
+            },
+            "emotions": {
+                "happy": "big smile, joyful expression",
+                "surprised": "surprised expression, wide eyes",
+                "calm": "calm expression, gentle smile",
+                "determined": "determined look, confident",
+                "pensive": "pensive expression, soft eyes",
+                "excited": "excited expression, starry eyes",
+                "blushing": "light blush, shy smile"
+            },
+            "modifiers": {
+                "from_front": "from front",
+                "side_view": "from side"
+            }
+        },
+        "scenes": [
+            {
+                "outfits": ["casual_wear", "hoodie", "summer_dress"],
+                "locations": ["park", "garden", "street"]
+            },
+            {
+                "outfits": ["school_uniform", "sports_uniform"],
+                "locations": ["classroom", "rooftop", "library"]
+            },
+            {
+                "outfits": ["casual_wear", "kimono"],
+                "locations": ["cafe", "garden"]
+            }
+        ]
+    },
+    "steps": 28,
+    "sampler_name": "DPM++ 2M Karras",
+    "cfg_scale": 7,
+    "width": 1024,
+    "height": 1024,
+    "batch_size": 1,
+    "n_iter": 1,
+    "seed": {
+        "randomize": true,
+        "value": -1
+    },
+    "hires": {
+        "enabled": true,
+        "denoising_strength": 0.45,
+        "hr_scale": 1.5,
+        "hr_upscaler": "R-ESRGAN 4x+",
+        "hr_second_pass_steps": 10,
+        "hr_additional_modules": []
+    },
+    "adetailer": [
+        {
+            "enabled": true,
+            "ad_model": "face_yolov8n.pt",
+            "ad_prompt": "",
+            "ad_denoising_strength": 0.4
+        }
+    ],
+    "restore_faces": false,
+    "tiling": false,
+    "do_not_save_samples": false,
+    "do_not_save_grid": false,
+    "negative_prompt": "nsfw, nude, naked, suggestive, inappropriate, bad anatomy, bad hands, lowres, text, watermark, blurry, deformed, mutated, gross, ugly, worst quality, bad quality, jpeg artifacts, signature, username, error, missing fingers, extra digits, cropped, out of frame",
+    "positive_prompt_prefix": "masterpiece, best quality, ultra-detailed, 8k, wholesome, {character} ({series}), beautiful face, expressive eyes",
+    "positive_prompt_postfix": "highly detailed, soft lighting, vibrant colors"
+}
