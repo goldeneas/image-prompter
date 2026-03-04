@@ -39,12 +39,14 @@ class VastAIInstancer(BaseInstancer):
         logger.info(f"Found best offer {offer_id} for ${best_offer['dph_total']}/hr. Provisioning...")
         
         # Create instance
+        onstart_cmd = "; ".join(config.on_start) if config.on_start else "env | grep _ >> /etc/environment; sleep infinity"
+        
         res = self.api.create_instance(
             id=offer_id, 
             image=config.image,
             disk=32.0, # Allocate some disk space
             env="-p 7860:7860", # Expose SD Forge default port
-            onstart_cmd="env | grep _ >> /etc/environment; sleep infinity" # Keep the container alive
+            onstart_cmd=onstart_cmd
         )
 
         logger.info(f"Create instance response: {res}")

@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Dict, Any, List
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 @dataclass
 class InstancerConfig:
@@ -10,6 +10,7 @@ class InstancerConfig:
     gpu_name: str
     disk_size: float
     image: str = ""
+    on_start: List[str] = field(default_factory=list)
 
 class BaseInstancer(ABC):
     @abstractmethod

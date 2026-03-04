@@ -1,0 +1,8 @@
+{
+    "name": "SD Forge Default",
+    "image": "vastai/sd-forge:neo-4b338a1-2026-03-02-cuda-12.9",
+    "on_start": [
+        "env | grep _ >> /etc/environment",
+        "sleep infinity"
+    ]
+}

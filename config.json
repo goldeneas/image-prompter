@@ -2,7 +2,6 @@
     "max_hourly_rate": 0.35,
     "max_rate_per_tb": 0.05,
     "gpu_name": "RTX_3090",
-    "vastai_image": "vastai/sd-forge:neo-4b338a1-2026-03-02-cuda-12.9",
     "disk_size": 32.0,
 
     "sd_forge_ip": "127.0.0.1",

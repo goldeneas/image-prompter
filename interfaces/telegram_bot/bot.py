@@ -46,6 +46,7 @@ class TelegramBotInterface(BaseInterface):
             "category": None,
             "characters": [],
             "config": None,
+            "image": None,
             "current_page": 0
         }
         await self._show_categories(update.message, is_new_message=True)
@@ -68,7 +69,7 @@ class TelegramBotInterface(BaseInterface):
         data = query.data
 
         if user_id not in self.user_states:
-             self.user_states[user_id] = {"category": None, "characters": [], "config": None}
+             self.user_states[user_id] = {"category": None, "characters": [], "config": None, "image": None}
 
         state = self.user_states[user_id]
 
@@ -115,6 +116,10 @@ class TelegramBotInterface(BaseInterface):
 
         elif data.startswith("conf_"):
             state["config"] = data[5:]
+            await self._show_images(query)
+
+        elif data.startswith("img_"):
+            state["image"] = data[4:]
             await self._confirm_job(query, state)
 
         elif data == "start_job":
@@ -171,8 +176,22 @@ class TelegramBotInterface(BaseInterface):
         reply_markup = InlineKeyboardMarkup(keyboard)
         await query.edit_message_text("Select an image generation config:", reply_markup=reply_markup)
 
+    async def _show_images(self, query):
+        image_files = [f for f in os.listdir("images") if f.endswith(".json")]
+        keyboard = []
+        for f in image_files:
+            img_id = f[:-5] # remove .json
+            # Load name from json if possible
+            with open(os.path.join("images", f), "r") as jf:
+                img_data = json.load(jf)
+                img_name = img_data.get("name", img_id)
+            keyboard.append([InlineKeyboardButton(img_name, callback_data=f"img_{img_id}")])
+        
+        reply_markup = InlineKeyboardMarkup(keyboard)
+        await query.edit_message_text("Select an environment (Docker Image):", reply_markup=reply_markup)
+
     async def _confirm_job(self, query, state):
-        summary = f"Characters: {', '.join([c['name'] for c in state['characters']])}\nConfig: {state['config']}"
+        summary = f"Characters: {', '.join([c['name'] for c in state['characters']])}\nConfig: {state['config']}\nEnvironment: {state['image']}"
         keyboard = [
             [InlineKeyboardButton("✅ Start Generation", callback_data="start_job")],
             [InlineKeyboardButton("❌ Cancel", callback_data="back_cats")]
@@ -187,12 +206,18 @@ class TelegramBotInterface(BaseInterface):
             with open("config.json", "r") as f:
                 app_config = json.load(f)
             
+            # Load image config
+            image_config_path = os.path.join("images", f"{state['image']}.json")
+            with open(image_config_path, "r") as f:
+                image_data = json.load(f)
+
             # 1. Provision
             inst_config = InstancerConfig(
                 max_hourly_rate=app_config["max_hourly_rate"],
                 max_rate_per_tb=app_config["max_rate_per_tb"],
                 gpu_name=app_config.get("gpu_name"),
-                image=app_config.get("vastai_image"),
+                image=image_data["image"],
+                on_start=image_data.get("on_start", []),
                 disk_size=app_config.get("disk_size", 30.0)
             )
             instance_info = self.instancer.provision(inst_config)
