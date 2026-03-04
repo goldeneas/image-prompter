@@ -1,0 +1,7 @@
+{
+    "name": "SD Forge RinAnime",
+    "image": "vastai/sd-forge:neo-4b338a1-2026-03-02-cuda-12.9",
+    "on_start": [
+        "echo {ENV:VAST_AI_API_KEY}"
+    ]
+}

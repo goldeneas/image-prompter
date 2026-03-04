@@ -35,11 +35,14 @@ class VastAIInstancer(BaseInstancer):
         # Pick the cheapest one (first one since it's ordered by dph_total)
         best_offer = offers[0]
         offer_id = best_offer['id']
-        
+
         logger.info(f"Found best offer {offer_id} for ${best_offer['dph_total']}/hr. Provisioning...")
         
-        # Create instance
-        onstart_cmd = "; ".join(config.on_start) if config.on_start else "env | grep _ >> /etc/environment; sleep infinity"
+        # Build unique on start cmd
+        onstart_cmd = ""
+        for c in config.on_start:
+            command = self.substitute_env_vars(c)
+            onstart_cmd += f"{command};"
         
         res = self.api.create_instance(
             id=offer_id, 

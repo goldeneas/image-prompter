@@ -1,5 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Dict, Any, List
+import re
+import os
 
 from dataclasses import dataclass, field
 
@@ -27,6 +29,13 @@ class BaseInstancer(ABC):
     def get_status(self, instance_id: str) -> Dict[str, Any]:
         """Gets the status of an instance."""
         pass
+
+    def substitute_env_vars(self, s: str) -> str:
+        return re.sub(
+            r'\{ENV:(\w+)\}',
+            lambda m: os.environ.get(m.group(1), m.group(0)),
+            s
+        )
 
 class BaseGenerator(ABC):
     @abstractmethod
