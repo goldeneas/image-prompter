@@ -9,6 +9,7 @@ from interfaces.base import BaseInterface
 from database import DatabaseManager
 from modules.vastai_instancer import VastAIInstancer
 from modules.sdforge_generator import SDForgeGenerator
+from modules.base import InstancerConfig
 
 logger = logging.getLogger(__name__)
 
@@ -187,12 +188,15 @@ class TelegramBotInterface(BaseInterface):
                 app_config = json.load(f)
             
             # 1. Provision
-            instance_info = self.instancer.provision(
+            inst_config = InstancerConfig(
                 max_hourly_rate=app_config["max_hourly_rate"],
                 max_rate_per_tb=app_config["max_rate_per_tb"],
                 gpu_name=app_config.get("gpu_name"),
-                image=app_config.get("instancer_image")
+                image=app_config.get("vastai_image"),
+                disk_size=app_config.get("disk_size", 30.0)
             )
+            instance_info = self.instancer.provision(inst_config)
+
             
             db_inst_id = self.db.add_instance(
                 instance_info["external_id"], 

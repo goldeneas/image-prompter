@@ -1,11 +1,22 @@
 from abc import ABC, abstractmethod
 from typing import Dict, Any, List
 
+from dataclasses import dataclass
+
+@dataclass
+class InstancerConfig:
+    max_hourly_rate: float
+    max_rate_per_tb: float
+    gpu_name: str = None
+    image: str = None
+    disk_size: float = 30.0
+
 class BaseInstancer(ABC):
     @abstractmethod
-    def provision(self, max_hourly_rate: float, max_rate_per_tb: float, gpu_name: str, image: str = None) -> Dict[str, Any]:
-        """Provisions a new instance and returns its connection details."""
+    def provision(self, config: InstancerConfig) -> Dict[str, Any]:
+        """Provisions a new instance based on the provided configuration."""
         pass
+
 
 
     @abstractmethod
