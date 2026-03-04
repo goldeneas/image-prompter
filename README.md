@@ -1,6 +1,6 @@
 # Image Prompter
 
-**Image Prompter** is a modular Python-based tool designed for expert users to generate high-quality AI images of characters at the lowest possible cost. By dynamically renting GPUs from providers like VastAI, automating environment setup via cloud copies, and managing batch generation through Stable Diffusion Forge, it minimizes idle time and maximizes hardware efficiency.
+**Image Prompter** is a modular Python-based tool designed for expert users to generate high-quality AI images of characters at the lowest possible cost. By dynamically renting GPUs from providers like VastAI and managing batch generation through Stable Diffusion Forge, it minimizes idle time and maximizes hardware efficiency.
 
 ## 🚀 Features
 
@@ -32,9 +32,9 @@
 ### `config.json`
 Define your global budget and instance settings:
 - `max_hourly_rate`: Max price in USD/hr.
+- `max_rate_per_tb`: Max price in USD per TB of data transfer.
 - `gpu_name`: Preferred GPU model (e.g., "RTX 3090"). Leave empty for cheapest available.
 - `vastai_image`: The Docker image to use for the instance.
-- `cloud_connection_name`: The name of the linked cloud storage in VastAI (e.g., "gdrive").
 
 ### `characters/` & `configs/`
 - Add JSON files to `characters/` to define your categories and series.

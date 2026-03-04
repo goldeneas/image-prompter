@@ -7,9 +7,9 @@ from dataclasses import dataclass
 class InstancerConfig:
     max_hourly_rate: float
     max_rate_per_tb: float
-    gpu_name: str = None
-    image: str = None
-    disk_size: float = 30.0
+    gpu_name: str
+    disk_size: float
+    image: str = ""
 
 class BaseInstancer(ABC):
     @abstractmethod
@@ -17,16 +17,9 @@ class BaseInstancer(ABC):
         """Provisions a new instance based on the provided configuration."""
         pass
 
-
-
     @abstractmethod
     def destroy(self, instance_id: str) -> bool:
         """Destroys an instance by its ID."""
-        pass
-
-    @abstractmethod
-    def cloud_copy(self, instance_id: str, source_path: str, dest_path: str, connection: str = None) -> bool:
-        """Copies data to the instance."""
         pass
 
     @abstractmethod

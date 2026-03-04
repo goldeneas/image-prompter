@@ -220,15 +220,7 @@ class TelegramBotInterface(BaseInterface):
 
             self.db.update_instance(db_inst_id, "RUNNING", instance_info["ip"])
             
-            # 3. Cloud Copy SD Forge
-            self.instancer.cloud_copy(
-                instance_info["instance_id"],
-                app_config["cloud_source_path"],
-                app_config["remote_dest_path"],
-                connection=app_config.get("cloud_connection_name")
-            )
-            
-            # 4. Wait for SD Forge to be ready
+            # 3. Wait for SD Forge to be ready
             self.generator.set_endpoint(instance_info["ip"], app_config["sd_forge_port"])
             retry_count = 0
             while not self.generator.is_ready() and retry_count < 30:

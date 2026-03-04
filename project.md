@@ -63,17 +63,16 @@ We need to get a backend and a frontend started:
 # Detailed Implementation TODOs
 
 ## Phase 1: Foundation & Setup
-- [ ] Create `main.py` to handle interface selection and execution.
-- [ ] Define `BaseInstancer`, `BaseGenerator`, and `BaseInterface` ABCs in `modules/base.py` and `interfaces/base.py`.
-- [ ] Implement `DatabaseManager` using SQLite to track `instances`, `jobs`, and `generations`.
-- [ ] Create `settings.json` (bot tokens, etc.) and `config.json` (price limits, SD Forge defaults).
-- [ ] Create `.env.example` with placeholders for `VAST_AI_API_KEY` and GDrive credentials.
+- [x] Create `main.py` to handle interface selection and execution.
+- [x] Define `BaseInstancer`, `BaseGenerator`, and `BaseInterface` ABCs in `modules/base.py` and `interfaces/base.py`.
+- [x] Implement `DatabaseManager` using SQLite to track `instances`, `jobs`, and `generations`.
+- [x] Create `settings.json` (bot tokens, etc.) and `config.json` (price limits, SD Forge defaults).
+- [x] Create `.env.example` with placeholders for `VAST_AI_API_KEY`.
 
 ## Phase 2: VastAI Instancer
-- [ ] Implement `VastAIInstancer` using `vastai-sdk`.
-- [ ] Add GPU filtering logic: find cheapest GPU within `max_hourly_rate` and `max_rate_per_tb`.
-- [ ] Implement the `cloud_copy` method to pull the SD Forge environment from Google Drive.
-- [ ] Implement the `destroy` method to ensure instances are terminated immediately after use.
+- [x] Implement `VastAIInstancer` using `vastai-sdk`.
+- [x] Add GPU filtering logic: find cheapest GPU within `max_hourly_rate` and `max_rate_per_tb`.
+- [x] Implement the `destroy` method to ensure instances are terminated immediately after use.
 
 ## Phase 3: SD Forge Generator
 - [ ] Implement `SDForgeGenerator` to interact with the SD Forge REST API (`/sdapi/v1/txt2img`).
@@ -84,13 +83,13 @@ We need to get a backend and a frontend started:
 - [ ] Implement NSFW check and retry logic based on `config.json`.
 
 ## Phase 4: Telegram Interface
-- [ ] Initialize the Telegram bot using `python-telegram-bot`.
-- [ ] Build the interactive menu:
-    - [ ] Category selection (from `characters/`).
-    - [ ] Arbitrary character selection (multi-select/dynamic list).
-    - [ ] Scene/Config selection (from `configs/`).
-- [ ] Implement the Job Orchestrator:
-    - [ ] Provision GPU -> Wait for IP -> Start Generation -> Send Images -> Destroy GPU.
+- [x] Initialize the Telegram bot using `python-telegram-bot`.
+- [x] Build the interactive menu:
+    - [x] Category selection (from `characters/`).
+    - [x] Arbitrary character selection (multi-select/dynamic list).
+    - [x] Scene/Config selection (from `configs/`).
+- [x] Implement the Job Orchestrator:
+    - [x] Provision GPU -> Wait for IP -> Start Generation -> Send Images -> Destroy GPU.
 
 ## Phase 5: Reliability & Validation
 - [ ] Implement a "Cleanup Fail-safe": a background task or startup check to destroy any "hanging" instances from failed runs.
@@ -103,5 +102,4 @@ We need to get a backend and a frontend started:
 - vastai has a python library called `vastai-sdk` that allows interaction with their system through a simple python library.
 - to track active gpus, jobs, ... use SQLite
 - design formal Abstract Base Classes (like BaseGenerator, BaseInterface, BaseInstancer...)
-- instancers have a cloud copy feature that allows cloud copying from a specific connection id + a path for the cloud to backup from
 - secrets must go into the .env file. provide a .env.example

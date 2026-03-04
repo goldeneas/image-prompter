@@ -10,19 +10,18 @@ Image Prompter is a modular system designed to generate AI images of characters 
 - **`database.db` (SQLite)**: Persists state for instances, jobs, and generation history.
 - **`settings.json`**: Static, hardware/interface-level config (e.g., Bot Token).
 - **`config.json`**: Runtime/module-level config (e.g., current SD Forge IP).
-- **`.env`**: Secrets (VastAI API Key, GDrive credentials).
+- **`.env`**: Secrets (VastAI API Key).
 
 ### Abstract Base Classes (Contracts)
 To ensure modularity, we will define ABCs in `modules/base.py` and `interfaces/base.py`:
-- `BaseInstancer`: `provision()`, `destroy()`, `cloud_copy()`, `get_status()`.
+- `BaseInstancer`: `provision()`, `destroy()`, `get_status()`.
 - `BaseGenerator`: `generate(prompt_job)`, `is_ready()`.
 - `BaseInterface`: `start()`, `send_notification()`, `handle_user_input()`.
 
 ## 3. Module Logic
 
 ### `vastai_instancer`
-- **Provisioning**: Uses `vastai-sdk` to find the cheapest GPU meeting requirements (VRAM, DL speed).
-- **Cloud Copy**: Executes the "cloud copy" command to pull the pre-configured SD Forge environment (Checkpoints, LoRAs) from Google Drive.
+- **Provisioning**: Uses `vastai-sdk` to find the cheapest GPU meeting requirements (VRAM, DL speed, and transfer costs).
 - **Lifecycle**: Monitors instance health and provides the IP/Port to the Generator.
 
 ### `sdforge_generator`
@@ -53,10 +52,9 @@ To ensure modularity, we will define ABCs in `modules/base.py` and `interfaces/b
 1. **User Input**: User selects an arbitrary number of characters via Telegram.
 2. **Queueing**: System creates a Job.
 3. **Provisioning**: `VastAIInstancer` rents a GPU within the specified price limits (`max_hourly_rate`, `max_rate_per_tb`).
-4. **Environment Setup**: `cloud_copy` pulls ~20GB of SD Forge data.
-5. **Generation**: `SDForgeGenerator` sends all prompts in a batch.
-6. **Delivery**: Images are sent to the user.
-7. **Cleanup**: Instance is deleted immediately to stop the billing clock.
+4. **Generation**: `SDForgeGenerator` sends all prompts in a batch once SD Forge is ready.
+5. **Delivery**: Images are sent to the user.
+6. **Cleanup**: Instance is deleted immediately to stop the billing clock.
 
 ## 6. Development Phases
 1. **Phase 1: Foundation**: ABCs, SQLite schema, and basic `main.py` scaffolding.
